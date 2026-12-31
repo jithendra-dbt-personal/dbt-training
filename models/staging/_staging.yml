@@ -1,0 +1,51 @@
+
+version: 2
+
+models:
+  - name: stg_customers
+    description: Cleaned customer records from the retail raw layer.
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_products
+    description: Cleaned product records from the retail raw layer.
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_stores
+    description: Cleaned store records from the retail raw layer.
+    columns:
+      - name: store_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_orders
+    description: Cleaned retail order records.
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_order_items
+    description: Cleaned retail order item records.
+    columns:
+      - name: order_item_id
+        tests:
+          - unique
+          - not_null
+
+  - name: stg_payments
+    description: Cleaned retail payment records.
+    columns:
+      - name: payment_id
+        tests:
+          - unique
+          - not_null

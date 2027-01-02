@@ -59,7 +59,7 @@ models:
           - relationships:
               arguments:
                 to: ref('dim_customers')
-                field: customer_key
+                field: customer_key 
       - name: store_key
         data_tests:
           - relationships:
@@ -92,3 +92,11 @@ models:
         data_tests:
           - unique
           - not_null
+      - name: payment_amount
+        data_tests:
+          - non_negative
+
+
+
+# select * from fct_payments
+# where payment_amount < 0

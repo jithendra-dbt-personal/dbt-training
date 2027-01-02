@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "One row per customer"
+    columns:
+      - name: customer_key
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_segment
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['prospect', 'new', 'repeat']
+      - name: cancelled_returned_count
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0]
+                quote: false
+  - name: dim_customers_history
+    description: "Customer history (SCD2)"
+    columns:
+      - name: customer_version_key
+        data_tests:
+          - unique
+          - not_null
+  - name: dim_products
+    description: "One row per product"
+    columns:
+      - name: product_key
+        data_tests:
+          - unique
+          - not_null
+  - name: dim_stores
+    description: "One row per store"
+    columns:
+      - name: store_key
+        data_tests:
+          - unique
+          - not_null
+  - name: dim_date
+    description: "One row per calendar day"
+    columns:
+      - name: date_day
+        data_tests:
+          - unique
+          - not_null
+  - name: fct_orders
+    description: "One row per order"
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key 
+      - name: store_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_stores')
+                field: store_key
+      - name: order_status
+        data_tests:
+          - not_null
+      - name: order_amount
+        data_tests:
+          - non_negative
+  - name: fct_order_items
+    description: "One row per order line"
+    columns:
+      - name: order_item_id
+        data_tests:
+          - unique
+          - not_null
+      - name: product_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_key
+  - name: fct_payments
+    description: "One row per payment"
+    columns:
+      - name: payment_id
+        data_tests:
+          - unique
+          - not_null
+      - name: payment_amount
+        data_tests:
+          - non_negative
+
+
+
+# select * from fct_payments
+# where payment_amount < 0

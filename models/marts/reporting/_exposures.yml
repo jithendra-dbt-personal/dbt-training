@@ -1,0 +1,11 @@
+version: 2
+
+exposures:
+  - name: sales_dashboard
+    type: dashboard
+    owner:
+      name: Retail Analytics
+      email: analytics@example.com
+    depends_on:
+      - ref('rpt_monthly_sales')
+      - ref('rpt_product_performance')

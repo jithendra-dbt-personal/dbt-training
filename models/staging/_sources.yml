@@ -1,0 +1,26 @@
+
+version: 2
+
+sources:
+  - name: retail_raw
+    database: RETAIL_RAW
+    schema: PUBLIC
+
+    tables:
+      - name: raw_customers
+        identifier: RAW_CUSTOMERS
+
+      - name: raw_products
+        identifier: RAW_PRODUCTS
+
+      - name: raw_stores
+        identifier: RAW_STORES
+
+      - name: raw_orders
+        identifier: RAW_ORDERS
+
+      - name: raw_order_items
+        identifier: RAW_ORDER_ITEMS
+
+      - name: raw_payments
+        identifier: RAW_PAYMENTS

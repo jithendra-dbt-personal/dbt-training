@@ -1,0 +1,26 @@
+unit_tests:
+  - name: test_customer_segment
+    description: 0 orders = prospect, 1 = new, 2 or more = repeat
+    model: dim_customers
+    given:
+      - input: ref('stg_customers')
+        rows:
+          - {customer_id: 1}
+          - {customer_id: 2}
+          - {customer_id: 3}
+      - input: ref('stg_orders')
+        rows:
+          - {order_id: 10, customer_id: 2, order_status: completed}
+          - {order_id: 11, customer_id: 3, order_status: completed}
+          - {order_id: 12, customer_id: 3, order_status: shipped}
+      - input: ref('int_order_totals')
+        format: sql
+        rows: |
+          select 10 as order_id, 100 as order_amount union all
+          select 11, 100 union all
+          select 12, 100
+    expect:
+      rows:
+        - {customer_id: 1, customer_segment: prospect}
+        - {customer_id: 2, customer_segment: new}
+        - {customer_id: 3, customer_segment: repeat}
